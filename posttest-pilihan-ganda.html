@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Test Pajak Daerah Bagian A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#1F4D33;--g7:#2E6B45;--g5:#4E8F64;--g2:#DCEBDF;--g1:#F1F7F2;--amb:#E8A33D;--amb1:#FDF3E2;--red:#A3352B;--red1:#FBEAE8;--ink:#1E2A24;--mut:#55655C;--line:#CFDDD3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",Arial,sans-serif;color:var(--ink);background:var(--g1);line-height:1.55;min-height:100vh}
+header{background:var(--g9);color:#fff;padding:22px 20px 28px}
+header .in{max-width:760px;margin:0 auto}
+header .k{font-family:Poppins,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFE0C8}
+header h1{font-family:Poppins,sans-serif;font-size:26px;margin:6px 0 4px;line-height:1.2}
+header p{margin:0;color:#DDEFE2;font-size:15px}
+main{max-width:760px;margin:-14px auto 40px;padding:0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(31,77,51,.08);margin-bottom:14px}
+.panel h2{font-family:Poppins,sans-serif;font-size:17px;margin:0 0 12px;color:var(--g9)}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--g9)}
+input[type=text],input[type=number],select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus{outline:3px solid var(--g2);border-color:var(--g5)}
+.q{background:#fff;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(31,77,51,.06);border:2px solid transparent}
+.q.miss{border-color:var(--amb)}
+.q .no{font-family:Poppins,sans-serif;font-weight:700;color:var(--g7);font-size:14px;margin-bottom:4px}
+.q .txt{font-size:16.5px;margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:46px}
+.opt:hover{background:var(--g1)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--g7);flex:none}
+.opt .l{font-weight:700;color:var(--g7);flex:none;width:18px}
+.opt:has(input:checked){border-color:var(--g7);background:var(--g1)}
+button{font-family:Poppins,sans-serif;font-weight:600;font-size:16px;border:0;border-radius:10px;padding:13px 18px;min-height:48px;cursor:pointer;background:var(--g7);color:#fff;width:100%}
+button:hover{background:var(--g9)}
+button:disabled{background:#8FA898;cursor:wait}
+.msg{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg.warn{background:var(--amb1);color:#6E4105}
+.msg.err{background:var(--red1);color:var(--red)}
+.result{text-align:center;padding:28px 18px}
+.result .big{font-family:Poppins,sans-serif;font-weight:700;font-size:56px;color:var(--g7);line-height:1}
+.result .sm{color:var(--mut);margin-top:6px}
+.prog{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.prog .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--g9)}
+.bar{flex:1;height:8px;background:var(--g2);border-radius:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--g7);width:0;transition:width .2s}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="k">Post-Test Pajak Daerah SMK 12 Malang</div>
+  <h1>Bagian A Pilihan Ganda</h1>
+  <p>Sepuluh soal, masing-masing bernilai 4. Kerjakan sendiri dalam batas waktu dari guru.</p>
+</div></header>
+<div class="prog" id="prog"><div class="in"><span id="progtxt">0 dari 10 terjawab</span><div class="bar" aria-hidden="true"><span id="progbar"></span></div></div></div>
+<main>
+  <form id="form" novalidate>
+    <section class="panel" aria-labelledby="h-id">
+      <h2 id="h-id">Identitas</h2>
+      <div class="grid">
+        <div><label class="f" for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="name" required></div>
+        <div><label class="f" for="kelas">Kelas</label><select id="kelas" required></select></div>
+        <div><label class="f" for="absen">No absen</label><input type="number" id="absen" min="1" max="40" inputmode="numeric"></div>
+      </div>
+    </section>
+    <div id="soal"></div>
+    <button type="submit" id="kirim">Kirim Jawaban</button>
+    <div id="pesan" role="alert"></div>
+  </form>
+  <section class="panel result hidden" id="hasil" aria-live="polite"></section>
+</main>
+<script>
+/* ===== PENGATURAN GURU ===== */
+const SCRIPT_URL = 'TEMPEL_URL_APLIKASI_WEB_DI_SINI';   // dari langkah Terapkan di Apps Script
+const KELAS = ['XII AKL 1', 'XII AKL 2', 'XII AKL 3'];  // samakan dengan tab Rekap di Google Sheet
+const TAMPILKAN_SKOR = true;                            // false jika murid tidak boleh melihat skor
+/* ========================== */
+
+// Soal tanpa kunci jawaban. Kunci disimpan di tab Kunci pada Google Sheet.
+const SOAL = [
+ {id:'q1', t:'Pajak berikut yang termasuk Pajak Provinsi adalah', o:{A:'PBB-P2', B:'PKB', C:'BPHTB', D:'PBJT'}},
+ {id:'q2', t:'Subjek Pajak Kendaraan Bermotor adalah', o:{A:'Dealer yang menjual kendaraan', B:'Kantor Samsat yang menerbitkan STNK', C:'Orang pribadi atau badan yang memiliki dan/atau menguasai kendaraan bermotor', D:'Pabrik yang memproduksi kendaraan'}},
+ {id:'q3', t:'Pernyataan yang benar tentang layanan Samsat di Jawa Timur adalah', o:{A:'Perpanjangan STNK lima tahunan wajib cek fisik di kantor Samsat', B:'Semua layanan kendaraan dapat diselesaikan lewat e-Samsat', C:'Pendaftaran kendaraan baru cukup di dealer tanpa melalui Samsat', D:'Pembayaran pajak dilakukan setelah STNK disahkan'}},
+ {id:'q4', t:'Pajak yang menjadi kewenangan pemerintah kabupaten/kota adalah', o:{A:'PKB', B:'BBNKB', C:'Pajak Rokok', D:'PBJT'}},
+ {id:'q5', t:'Di sebuah restoran di Kota Malang, pihak yang menjadi wajib pajak PBJT adalah', o:{A:'Konsumen yang makan di restoran', B:'Pengusaha restoran', C:'Pemasok bahan makanan', D:'Pemerintah Kota Malang'}},
+ {id:'q6', t:'Sistem pemungutan dan dokumen yang dipakai untuk PBB-P2 adalah', o:{A:'Official assessment dengan SPPT', B:'Self assessment dengan SPTPD', C:'Self assessment dengan SPPT', D:'Official assessment dengan NPWPD'}},
+ {id:'q7', t:'Sebuah sepeda motor kepemilikan pertama di Jawa Timur memiliki NJKB Rp20.000.000 dan bobot 1,0. Berapa total PKB beserta opsennya?', o:{A:'Rp240.000', B:'Rp158.400', C:'Rp398.400', D:'Rp2.400.000'}},
+ {id:'q8', t:'Sebuah mobil baru memiliki NJKB Rp150.000.000. Berapa total BBNKB beserta opsennya di Jawa Timur?', o:{A:'Rp18.000.000', B:'Rp11.880.000', C:'Rp1.800.000', D:'Rp29.880.000'}},
+ {id:'q9', t:'Sebuah restoran di Kota Malang menerima pembayaran konsumen Rp45.000.000 dalam satu bulan. Berapa PBJT terutangnya?', o:{A:'Rp450.000', B:'Rp4.500.000', C:'Rp22.500.000', D:'Rp49.500.000'}},
+ {id:'q10', t:'Pak Anton membeli rumah di Kota Malang dengan harga Rp300.000.000. NJOP rumah tersebut Rp280.000.000. Berapa BPHTB yang harus dibayar?', o:{A:'Rp11.000.000', B:'Rp10.000.000', C:'Rp15.000.000', D:'Rp14.000.000'}},
+];
+
+const kelasSel = document.getElementById('kelas');
+kelasSel.innerHTML = '<option value="">Pilih kelas</option>' + KELAS.map(k => '<option>' + k + '</option>').join('');
+
+// urutan soal diacak per murid, nomor tampil 1 sampai 10
+const urut = SOAL.slice().sort(() => Math.random() - 0.5);
+const wadah = document.getElementById('soal');
+urut.forEach((s, i) => {
+  const div = document.createElement('fieldset');
+  div.className = 'q'; div.id = 'box-' + s.id; div.style.margin = '0 0 12px';
+  const opsi = Object.keys(s.o).map(k =>
+    '<label class="opt"><input type="radio" name="' + s.id + '" value="' + k + '"><span class="l">' + k + '</span><span>' + s.o[k] + '</span></label>').join('');
+  div.innerHTML = '<legend class="no">Soal ' + (i + 1) + '</legend><div class="txt">' + s.t + '</div>' + opsi;
+  wadah.appendChild(div);
+});
+
+function hitungTerjawab() {
+  const n = SOAL.filter(s => document.querySelector('input[name="' + s.id + '"]:checked')).length;
+  document.getElementById('progtxt').textContent = n + ' dari ' + SOAL.length + ' terjawab';
+  document.getElementById('progbar').style.width = (n / SOAL.length * 100) + '%';
+  return n;
+}
+document.getElementById('form').addEventListener('change', e => {
+  hitungTerjawab();
+  if (e.target.type === 'radio') document.getElementById('box-' + e.target.name).classList.remove('miss');
+});
+
+function pesan(teks, jenis) {
+  document.getElementById('pesan').innerHTML = teks ? '<div class="msg ' + jenis + '">' + teks + '</div>' : '';
+}
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value.trim();
+  const kelas = kelasSel.value;
+  const absen = document.getElementById('absen').value.trim();
+  if (!nama || !kelas) { pesan('Isi nama lengkap dan pilih kelas terlebih dahulu.', 'warn'); document.getElementById(!nama ? 'nama' : 'kelas').focus(); return; }
+  const kosong = SOAL.filter(s => !document.querySelector('input[name="' + s.id + '"]:checked'));
+  if (kosong.length) {
+    kosong.forEach(s => document.getElementById('box-' + s.id).classList.add('miss'));
+    pesan('Masih ada ' + kosong.length + ' soal yang belum dijawab. Soal tersebut ditandai garis oranye.', 'warn');
+    document.getElementById('box-' + kosong[0].id).scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  if (SCRIPT_URL.indexOf('https://') !== 0) { pesan('Halaman ini belum disambungkan ke Google Sheet. Beri tahu guru.', 'err'); return; }
+  const jawaban = {};
+  SOAL.forEach(s => { jawaban[s.id] = document.querySelector('input[name="' + s.id + '"]:checked').value; });
+  const btn = document.getElementById('kirim');
+  btn.disabled = true; btn.textContent = 'Mengirim...'; pesan('', '');
+  try {
+    const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ nama, kelas, absen, jawaban }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.pesan || 'Gagal');
+    document.getElementById('form').classList.add('hidden');
+    document.getElementById('prog').classList.add('hidden');
+    const h = document.getElementById('hasil');
+    h.innerHTML = TAMPILKAN_SKOR
+      ? '<div class="sm">Jawaban ' + nama + ' sudah tersimpan</div><div class="big">' + data.skor + '</div><div class="sm">dari ' + data.maks + ' poin, ' + data.benar + ' soal benar</div>'
+      : '<div class="big" style="font-size:34px">Terima kasih</div><div class="sm">Jawaban ' + nama + ' sudah tersimpan.</div>';
+    h.classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Kirim Jawaban';
+    pesan('Jawaban belum terkirim. Periksa koneksi internet lalu tekan Kirim Jawaban sekali lagi.', 'err');
+  }
+});
+</script>
+</body>
+</html>

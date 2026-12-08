@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pajak Provinsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#1F4D33;--g7:#2E6B45;--g5:#4E8F64;--g2:#DCEBDF;--g1:#F1F7F2;--amb:#E8A33D;--amb1:#FDF3E2;--amb9:#8A5106;--ink:#1E2A24;--mut:#55655C;--line:#CFDDD3;--blue:#2F5E8C;--blue1:#E6EEF6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Open Sans",Arial,sans-serif;color:var(--ink);background:#FAFCFA;line-height:1.6;font-size:16.5px;min-height:100vh}
+header.hero{background:var(--g9);color:#fff;padding:34px 20px 40px;position:relative;overflow:hidden}
+header.hero .in{max-width:980px;margin:0 auto;position:relative}
+header.hero .k{font-family:Poppins,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#BFE0C8}
+header.hero h1{font-family:Poppins,sans-serif;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 8px}
+header.hero p{margin:0;color:#DDEFE2;max-width:640px}
+header.hero .c1{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--g7)}
+header.hero .c2{position:absolute;right:120px;bottom:-70px;width:140px;height:140px;border-radius:50%;background:var(--amb);opacity:.9}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.toc a{flex:none;text-decoration:none;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;color:var(--g9);background:var(--g1);border:1px solid var(--g2);border-radius:20px;padding:7px 14px}
+nav.toc a:hover{background:var(--g2)}
+main{max-width:980px;margin:0 auto;padding:10px 16px 60px}
+section{padding-top:26px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sh .n{flex:none;width:42px;height:42px;border-radius:10px;background:var(--g7);color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.sh h2{font-family:Poppins,sans-serif;font-size:clamp(21px,3.2vw,27px);margin:0;color:var(--g9);line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 12px;background:var(--g2);color:var(--g9)}
+.tag.a{background:var(--amb1);color:var(--amb9)}
+h3{font-family:Poppins,sans-serif;color:var(--g7);font-size:19px;margin:24px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:16px}
+.tile .ab{font-family:Poppins,sans-serif;font-weight:700;font-size:22px;color:var(--g7)}
+.tile .nm{font-weight:700;margin:2px 0 6px}
+.tile p{font-size:15px;color:var(--mut);margin:0}
+.tile.off{background:#F4F5F4;border-style:dashed}
+.tile.off .ab{color:#7A847E}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.panel.green{background:var(--g1);border-color:var(--g2)}
+.panel.amb{background:var(--amb1);border-color:#F3D7A6}
+.panel.blue{background:var(--blue1);border-color:#C9D9EA}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th{background:var(--g7);color:#fff;text-align:left;font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;padding:11px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;background:#fff}
+tr:nth-child(even) td{background:var(--g1)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:12px 0}
+.flow .box{flex:1 1 130px;background:#fff;border:2px solid var(--g5);border-radius:12px;padding:12px;text-align:center}
+.flow .box b{display:block;font-family:Poppins,sans-serif;color:var(--g9);font-size:17px}
+.flow .box span{font-size:13.5px;color:var(--mut)}
+.flow .box.res{background:var(--g7);border-color:var(--g7);color:#fff}
+.flow .box.res b,.flow .box.res span{color:#fff}
+.flow .box.op{background:var(--amb1);border-color:var(--amb)}
+.flow .op-s{flex:none;align-self:center;font-family:Poppins,sans-serif;font-weight:700;font-size:24px;color:var(--g7)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--g7);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.calc{font-family:"Open Sans",sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 0;margin:10px 0}
+.calc .r{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px dashed var(--line)}
+.calc .r:last-child{border-bottom:0}
+.calc .r .l{color:var(--mut)}
+.calc .r .v{font-weight:700;text-align:right}
+.calc .r.t{background:var(--g2)}
+.calc .r.t .l,.calc .r.t .v{color:var(--g9)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--g9);list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"Lihat jawaban";flex:none;font-size:13px;font-weight:700;background:var(--g2);color:var(--g9);border-radius:20px;padding:3px 10px}
+details[open] summary::after{content:"Tutup"}
+details .ans{padding:0 14px 14px;border-top:1px dashed var(--line);padding-top:10px}
+.quiz{display:grid;gap:8px}
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.svgwrap svg{width:100%;height:auto;display:block}
+.key{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.key .tile{border-left:0;border-top:4px solid var(--amb)}
+footer{background:var(--g9);color:#DDEFE2;text-align:center;font-size:14px;padding:22px 16px}
+@media print{nav.toc{display:none}details{break-inside:avoid}details .ans{display:block}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="c1" aria-hidden="true"></div><div class="c2" aria-hidden="true"></div><div class="in">
+<div class="k">Ringkasan Konsep Pertemuan 1</div><h1>Pajak Provinsi</h1><p>PKB, BBNKB, opsen, dan alur Samsat dalam tiga putaran lihat lalu hitung.</p></div></header>
+<nav class="toc" aria-label="Daftar isi"><div class="in"><a href="#mulai">Pemanasan</a><a href="#putaran1">Putaran 1</a><a href="#putaran2">Putaran 2</a><a href="#putaran3">Putaran 3</a><a href="#kunci">Poin Kunci</a></div></nav>
+<main><section id="mulai"><div class="sh"><span class="n">0</span><h2>Pemanasan dan Kasus Pemantik</h2></div><div class="tags"><span class="tag a">Pembukaan 10 menit</span></div>
+<p class="lead">Dengarkan pernyataan dari guru. Berdiri jika pernyataannya benar dan tetap duduk jika salah.</p>
+<div class="quiz"><details><summary>PPN termasuk pajak pusat.</summary><div class="ans"><b>Benar.</b> PPN dipungut oleh pemerintah pusat melalui DJP.</div></details><details><summary>PKB dipungut oleh pemerintah pusat.</summary><div class="ans"><b>Salah.</b> PKB dipungut oleh pemerintah provinsi.</div></details><details><summary>PPh Pasal 21 disetor ke kas negara.</summary><div class="ans"><b>Benar.</b> PPh adalah pajak pusat.</div></details><details><summary>BBNKB dibayar ketika membeli sepeda motor baru.</summary><div class="ans"><b>Benar.</b> BBNKB dikenakan atas penyerahan kendaraan.</div></details><details><summary>Pajak Rokok termasuk Pajak Provinsi.</summary><div class="ans"><b>Benar.</b> Pajak Rokok adalah salah satu dari lima Pajak Provinsi.</div></details></div>
+<div class="panel amb"><h3 style="margin-top:0">Kasus Pemantik</h3>
+<p style="margin:0">Pak Budi membeli sepeda motor baru dari dealer di Kota Malang. Pajak apa saja yang harus ia bayar dan berapa jumlahnya? Simpan pertanyaan ini. Di akhir pelajaran kalian akan bisa menjawabnya.</p></div>
+<h3>Jembatan dari Pajak Pusat ke Pajak Daerah</h3>
+<div class="wrap"><table><thead><tr><th>Aspek</th><th>Pajak Pusat</th><th>Pajak Daerah</th></tr></thead><tbody><tr><td>Pemungut</td><td>Pemerintah pusat melalui DJP</td><td>Pemerintah provinsi atau kabupaten/kota melalui Bapenda</td></tr><tr><td>Contoh</td><td>PPh Pasal 21, 23, 4 ayat 2, PPN</td><td>PKB, BBNKB, PBJT, PBB-P2, BPHTB</td></tr><tr><td>Masuk ke</td><td>APBN</td><td>APBD</td></tr><tr><td>Nomor identitas</td><td>NPWP</td><td>NPWPD</td></tr><tr><td>Dokumen lapor</td><td>SPT</td><td>SPTPD atau ketetapan seperti SPPT dan SKPD</td></tr><tr><td>Dasar hukum utama</td><td>UU KUP, UU PPh, UU PPN</td><td>UU HKPD Nomor 1 Tahun 2022 dan Perda</td></tr></tbody></table></div></section><section id="putaran1"><div class="sh"><span class="n">1</span><h2>Jenis, Subjek, dan Objek Pajak Provinsi</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 1 dan TP 2</span></div>
+<p>Menurut UU HKPD, pemerintah provinsi memungut lima jenis pajak.</p>
+<div class="grid">
+<div class="tile"><div class="ab">PKB</div><div class="nm">Pajak Kendaraan Bermotor</div><p>Atas kepemilikan dan/atau penguasaan kendaraan. Dibayar setiap tahun.</p></div>
+<div class="tile"><div class="ab">BBNKB</div><div class="nm">Bea Balik Nama Kendaraan Bermotor</div><p>Atas penyerahan hak milik kendaraan, misalnya saat membeli kendaraan baru.</p></div>
+<div class="tile"><div class="ab">PBBKB</div><div class="nm">Pajak Bahan Bakar Kendaraan Bermotor</div><p>Atas penyerahan bahan bakar kendaraan oleh penyedia kepada konsumen.</p></div>
+<div class="tile"><div class="ab">PAP</div><div class="nm">Pajak Air Permukaan</div><p>Atas pengambilan dan pemanfaatan air permukaan seperti air sungai dan danau.</p></div>
+<div class="tile"><div class="ab">Rokok</div><div class="nm">Pajak Rokok</div><p>Atas konsumsi rokok, dipungut bersamaan dengan cukai rokok.</p></div>
+</div>
+<h3>Subjek, Wajib Pajak, dan Objek</h3>
+<div class="wrap"><table><thead><tr><th>Unsur</th><th>PKB</th><th>BBNKB</th></tr></thead><tbody><tr><td>Subjek pajak</td><td>Orang pribadi atau badan yang memiliki dan/atau menguasai kendaraan</td><td>Orang pribadi atau badan yang menerima penyerahan kendaraan</td></tr><tr><td>Wajib pajak</td><td>Orang pribadi atau badan yang memiliki kendaraan</td><td>Orang pribadi atau badan yang menerima penyerahan kendaraan</td></tr><tr><td>Objek pajak</td><td>Kepemilikan dan/atau penguasaan kendaraan bermotor</td><td>Penyerahan hak milik kendaraan bermotor</td></tr><tr><td>Kapan dibayar</td><td>Setiap tahun</td><td>Saat terjadi penyerahan, misalnya membeli kendaraan baru</td></tr></tbody></table></div>
+<h3>Latihan Lima Situasi</h3>
+<p>Tulis jenis pajak, subjek, dan objeknya di lembar rekap. Buka jawabannya setelah dicek bersama guru.</p>
+<div class="quiz"><details><summary>1. Bu Ani membayar pajak tahunan sepeda motornya di kantor Samsat.</summary><div class="ans">PKB. Subjek dan wajib pajak Bu Ani. Objek kepemilikan sepeda motor.</div></details><details><summary>2. Dealer menyerahkan mobil baru kepada CV Sejahtera.</summary><div class="ans">BBNKB. Subjek dan wajib pajak CV Sejahtera sebagai penerima. Objek penyerahan hak milik mobil.</div></details><details><summary>3. SPBU menyalurkan bensin kepada pengendara.</summary><div class="ans">PBBKB. Subjek konsumen bahan bakar. Wajib pajaknya penyedia bahan bakar. Objek penyerahan bahan bakar kendaraan.</div></details><details><summary>4. Seorang konsumen membeli sebungkus rokok di toko.</summary><div class="ans">Pajak Rokok. Subjek konsumen rokok. Wajib pajaknya pengusaha pabrik rokok atau importir, dan pajaknya dipungut bersama cukai. Objek konsumsi rokok.</div></details><details><summary>5. Perusahaan air minum mengambil air sungai untuk diolah.</summary><div class="ans">PAP. Subjek dan wajib pajak perusahaan yang mengambil air. Objek pengambilan dan pemanfaatan air permukaan.</div></details></div></section><section id="putaran2"><div class="sh"><span class="n">2</span><h2>Menghitung PKB dan Opsen PKB</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 3</span></div>
+<p class="lead">PKB dihitung dari nilai kendaraan dikalikan bobot dan tarif. Sejak 5 Januari 2025, kabupaten/kota juga menerima opsen sebesar 66% dari PKB pokok.</p>
+<div class="flow"><div class="box "><b>NJKB</b><span>Nilai jual kendaraan</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Bobot</b><span>Tingkat kerusakan jalan</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Tarif</b><span>Sesuai urutan kepemilikan</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>PKB pokok</b><span>Untuk provinsi</span></div></div><div class="flow"><div class="box "><b>PKB pokok</b><span>Hasil di atas</span></div><span class="op-s" aria-hidden="true">+</span><div class="box op"><b>Opsen 66%</b><span>66% × PKB pokok</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>Total PKB</b><span>Yang dibayar wajib pajak</span></div></div>
+<h3>Tarif PKB Jawa Timur</h3>
+<div class="wrap"><table><thead><tr><th>Urutan kepemilikan</th><th class=num>Tarif</th></tr></thead><tbody><tr><td>Pertama</td><td class=num>1,2%</td></tr><tr><td>Kedua</td><td class=num>1,7%</td></tr><tr><td>Ketiga</td><td class=num>2,2%</td></tr><tr><td>Keempat</td><td class=num>2,7%</td></tr><tr><td>Kelima dan seterusnya</td><td class=num>3,2%</td></tr><tr><td>Angkutan umum dan kendaraan tertentu</td><td class=num>0,5%</td></tr></tbody></table></div>
+<div class="panel green"><b>Kapan disebut kepemilikan kedua?</b> Jika kendaraan terdaftar atas nama dan alamat yang sama dengan kendaraan lain yang sudah dimiliki lebih dulu.</div>
+<h3>Contoh dari Guru</h3>
+<p>Sepeda motor pribadi kepemilikan pertama dengan NJKB Rp10.000.000 dan bobot 1,0.</p>
+<div class="calc"><div class="r"><span class="l">DPP = Rp10.000.000 × 1,0</span><span class="v">Rp10.000.000</span></div><div class="r"><span class="l">PKB pokok = Rp10.000.000 × 1,2%</span><span class="v">Rp120.000</span></div><div class="r"><span class="l">Opsen PKB = 66% × Rp120.000</span><span class="v">Rp79.200</span></div><div class="r t"><span class="l">Total PKB</span><span class="v">Rp199.200</span></div></div>
+<h3>Coba Hitung</h3>
+<details><summary>Motor yang sama ternyata kepemilikan kedua. Berapa total PKB-nya?</summary><div class="ans"><div class="calc"><div class="r"><span class="l">PKB pokok = Rp10.000.000 × 1,0 × 1,7%</span><span class="v">Rp170.000</span></div><div class="r"><span class="l">Opsen PKB = 66% × Rp170.000</span><span class="v">Rp112.200</span></div><div class="r t"><span class="l">Total PKB</span><span class="v">Rp282.200</span></div></div></div></details></section><section id="putaran3"><div class="sh"><span class="n">3</span><h2>BBNKB dan Alur Layanan Samsat</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 3 dan TP 4</span></div>
+<p class="lead">BBNKB dibayar ketika hak milik kendaraan berpindah. Di Jawa Timur, BBNKB hanya dikenakan pada penyerahan pertama atau kendaraan baru.</p>
+<div class="flow"><div class="box "><b>NJKB</b><span>Nilai jual kendaraan</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Tarif</b><span>12% penyerahan pertama</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>BBNKB pokok</b><span>Untuk provinsi</span></div></div><div class="flow"><div class="box "><b>BBNKB pokok</b><span>Hasil di atas</span></div><span class="op-s" aria-hidden="true">+</span><div class="box op"><b>Opsen 66%</b><span>66% × BBNKB pokok</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>Total BBNKB</b><span>Yang dibayar pembeli</span></div></div>
+<div class="panel amb"><b>Perhatikan.</b> Tarif BBNKB penyerahan kedua dan seterusnya di Jawa Timur adalah 0%. Jadi membeli motor bekas tidak menimbulkan BBNKB, tetapi PKB tahunannya tetap dibayar.</div>
+<h3>Contoh dari Guru</h3>
+<p>Sepeda motor baru dengan NJKB Rp30.000.000.</p>
+<div class="calc"><div class="r"><span class="l">BBNKB pokok = Rp30.000.000 × 12%</span><span class="v">Rp3.600.000</span></div><div class="r"><span class="l">Opsen BBNKB = 66% × Rp3.600.000</span><span class="v">Rp2.376.000</span></div><div class="r t"><span class="l">Total BBNKB</span><span class="v">Rp5.976.000</span></div></div>
+<h3>Alur Layanan Samsat</h3>
+<div class="svgwrap"><svg viewBox="0 0 900 210" role="img" aria-label="Alur layanan Samsat dari pendaftaran dan penetapan, pembayaran, sampai pengesahan dan penyerahan STNK">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4E8F64"/></marker></defs>
+<g font-family="Open Sans, Arial" text-anchor="middle">
+<rect x="10" y="30" width="250" height="120" rx="14" fill="#F1F7F2" stroke="#4E8F64" stroke-width="2"/>
+<circle cx="135" cy="30" r="18" fill="#2E6B45"/><text x="135" y="36" fill="#fff" font-weight="700" font-size="17">1</text>
+<text x="135" y="78" font-weight="700" font-size="19" fill="#1F4D33">Pendaftaran</text>
+<text x="135" y="102" font-weight="700" font-size="19" fill="#1F4D33">dan Penetapan</text>
+<text x="135" y="130" font-size="14" fill="#55655C">Berkas diperiksa, pajak ditetapkan</text>
+<line x1="268" y1="90" x2="318" y2="90" stroke="#4E8F64" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="325" y="30" width="250" height="120" rx="14" fill="#FDF3E2" stroke="#E8A33D" stroke-width="2"/>
+<circle cx="450" cy="30" r="18" fill="#E8A33D"/><text x="450" y="36" fill="#fff" font-weight="700" font-size="17">2</text>
+<text x="450" y="90" font-weight="700" font-size="19" fill="#1F4D33">Pembayaran</text>
+<text x="450" y="118" font-size="14" fill="#55655C">PKB, BBNKB, dan opsennya di kasir</text>
+<line x1="583" y1="90" x2="633" y2="90" stroke="#4E8F64" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="640" y="30" width="250" height="120" rx="14" fill="#2E6B45"/>
+<circle cx="765" cy="30" r="18" fill="#1F4D33" stroke="#fff" stroke-width="2"/><text x="765" y="36" fill="#fff" font-weight="700" font-size="17">3</text>
+<text x="765" y="78" font-weight="700" font-size="19" fill="#fff">Pengesahan dan</text>
+<text x="765" y="102" font-weight="700" font-size="19" fill="#fff">Penyerahan STNK</text>
+<text x="765" y="130" font-size="14" fill="#DDEFE2">STNK disahkan dan diserahkan</text>
+<text x="450" y="192" font-size="15" fill="#1F4D33">Pajak tahunan bisa lewat e-Samsat Jatim. Kendaraan baru dan perpanjangan lima tahunan wajib datang ke kantor Samsat.</text>
+</g></svg></div>
+<h3>Coba Hitung</h3>
+<details><summary>Mobil baru dengan NJKB Rp100.000.000. Berapa total BBNKB dan jalur layanan apa yang dipakai?</summary><div class="ans"><div class="calc"><div class="r"><span class="l">BBNKB pokok = Rp100.000.000 × 12%</span><span class="v">Rp12.000.000</span></div><div class="r"><span class="l">Opsen BBNKB = 66% × Rp12.000.000</span><span class="v">Rp7.920.000</span></div><div class="r t"><span class="l">Total BBNKB</span><span class="v">Rp19.920.000</span></div></div><p style='margin:8px 0 0'>Kendaraan baru wajib didaftarkan di kantor Samsat melalui pendaftaran dan penetapan, pembayaran, lalu pengesahan dan penyerahan STNK.</p></div></details></section><section id="kunci"><div class="sh"><span class="n">✓</span><h2>Tiga Poin Kunci Hari Ini</h2></div><div class="tags"><span class="tag a">Penutup</span></div>
+<div class="key">
+<div class="tile"><div class="nm">Rumus PKB</div><p>NJKB × bobot × tarif. Tarif naik untuk kepemilikan kedua dan seterusnya.</p></div>
+<div class="tile"><div class="nm">Peran opsen</div><p>Opsen 66% dihitung dari pajak pokok dan menjadi penerimaan kabupaten/kota.</p></div>
+<div class="tile"><div class="nm">BBNKB baru dan bekas</div><p>Kendaraan baru dikenai 12%. Penyerahan kedua dan seterusnya di Jawa Timur 0%.</p></div>
+</div>
+<div class="panel green" style="margin-top:16px"><b>Kembali ke Pak Budi.</b> Saat membeli motor baru, Pak Budi membayar BBNKB beserta opsennya dan PKB tahun pertama beserta opsennya.</div>
+</section></main>
+<footer>Ringkasan konsep PPM Pajak Daerah, SMK 12 Malang. Angka tarif per 7 Desember 2026 dan dapat berubah sesuai peraturan terbaru.</footer>
+</body></html>

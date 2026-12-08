@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pajak Kabupaten/Kota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#1F4D33;--g7:#2E6B45;--g5:#4E8F64;--g2:#DCEBDF;--g1:#F1F7F2;--amb:#E8A33D;--amb1:#FDF3E2;--amb9:#8A5106;--ink:#1E2A24;--mut:#55655C;--line:#CFDDD3;--blue:#2F5E8C;--blue1:#E6EEF6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Open Sans",Arial,sans-serif;color:var(--ink);background:#FAFCFA;line-height:1.6;font-size:16.5px;min-height:100vh}
+header.hero{background:var(--g9);color:#fff;padding:34px 20px 40px;position:relative;overflow:hidden}
+header.hero .in{max-width:980px;margin:0 auto;position:relative}
+header.hero .k{font-family:Poppins,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#BFE0C8}
+header.hero h1{font-family:Poppins,sans-serif;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 8px}
+header.hero p{margin:0;color:#DDEFE2;max-width:640px}
+header.hero .c1{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--g7)}
+header.hero .c2{position:absolute;right:120px;bottom:-70px;width:140px;height:140px;border-radius:50%;background:var(--amb);opacity:.9}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav.toc a{flex:none;text-decoration:none;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;color:var(--g9);background:var(--g1);border:1px solid var(--g2);border-radius:20px;padding:7px 14px}
+nav.toc a:hover{background:var(--g2)}
+main{max-width:980px;margin:0 auto;padding:10px 16px 60px}
+section{padding-top:26px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sh .n{flex:none;width:42px;height:42px;border-radius:10px;background:var(--g7);color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.sh h2{font-family:Poppins,sans-serif;font-size:clamp(21px,3.2vw,27px);margin:0;color:var(--g9);line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 12px;background:var(--g2);color:var(--g9)}
+.tag.a{background:var(--amb1);color:var(--amb9)}
+h3{font-family:Poppins,sans-serif;color:var(--g7);font-size:19px;margin:24px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:16px}
+.tile .ab{font-family:Poppins,sans-serif;font-weight:700;font-size:22px;color:var(--g7)}
+.tile .nm{font-weight:700;margin:2px 0 6px}
+.tile p{font-size:15px;color:var(--mut);margin:0}
+.tile.off{background:#F4F5F4;border-style:dashed}
+.tile.off .ab{color:#7A847E}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.panel.green{background:var(--g1);border-color:var(--g2)}
+.panel.amb{background:var(--amb1);border-color:#F3D7A6}
+.panel.blue{background:var(--blue1);border-color:#C9D9EA}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th{background:var(--g7);color:#fff;text-align:left;font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;padding:11px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;background:#fff}
+tr:nth-child(even) td{background:var(--g1)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:12px 0}
+.flow .box{flex:1 1 130px;background:#fff;border:2px solid var(--g5);border-radius:12px;padding:12px;text-align:center}
+.flow .box b{display:block;font-family:Poppins,sans-serif;color:var(--g9);font-size:17px}
+.flow .box span{font-size:13.5px;color:var(--mut)}
+.flow .box.res{background:var(--g7);border-color:var(--g7);color:#fff}
+.flow .box.res b,.flow .box.res span{color:#fff}
+.flow .box.op{background:var(--amb1);border-color:var(--amb)}
+.flow .op-s{flex:none;align-self:center;font-family:Poppins,sans-serif;font-weight:700;font-size:24px;color:var(--g7)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--g7);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.calc{font-family:"Open Sans",sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 0;margin:10px 0}
+.calc .r{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px dashed var(--line)}
+.calc .r:last-child{border-bottom:0}
+.calc .r .l{color:var(--mut)}
+.calc .r .v{font-weight:700;text-align:right}
+.calc .r.t{background:var(--g2)}
+.calc .r.t .l,.calc .r.t .v{color:var(--g9)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--g9);list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"Lihat jawaban";flex:none;font-size:13px;font-weight:700;background:var(--g2);color:var(--g9);border-radius:20px;padding:3px 10px}
+details[open] summary::after{content:"Tutup"}
+details .ans{padding:0 14px 14px;border-top:1px dashed var(--line);padding-top:10px}
+.quiz{display:grid;gap:8px}
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.svgwrap svg{width:100%;height:auto;display:block}
+.key{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.key .tile{border-left:0;border-top:4px solid var(--amb)}
+footer{background:var(--g9);color:#DDEFE2;text-align:center;font-size:14px;padding:22px 16px}
+@media print{nav.toc{display:none}details{break-inside:avoid}details .ans{display:block}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="c1" aria-hidden="true"></div><div class="c2" aria-hidden="true"></div><div class="in">
+<div class="k">Ringkasan Konsep Pertemuan 2</div><h1>Pajak Kabupaten/Kota</h1><p>PBJT, PBB-P2, BPHTB, serta sistem pemungutan dan dokumennya di Kota Malang.</p></div></header>
+<nav class="toc" aria-label="Daftar isi"><div class="in"><a href="#mulai">Pemanasan</a><a href="#putaran1">Putaran 1</a><a href="#putaran2">Putaran 2</a><a href="#putaran3">Putaran 3</a><a href="#kunci">Poin Kunci</a></div></nav>
+<main><section id="mulai"><div class="sh"><span class="n">0</span><h2>Tebak Pajak dan Kasus Pemantik</h2></div><div class="tags"><span class="tag a">Pembukaan 10 menit</span></div>
+<p class="lead">Guru menunjukkan sebuah benda. Sebutkan jenis pajak daerah yang berkaitan dengannya.</p>
+<div class="quiz"><details><summary>Struk pembayaran dari restoran</summary><div class="ans">PBJT atas makanan dan minuman</div></details><details><summary>Lembar SPPT yang dikirim ke rumah</summary><div class="ans">PBB-P2</div></details><details><summary>Papan iklan besar di pinggir jalan</summary><div class="ans">Pajak Reklame</div></details><details><summary>Tiket masuk karaoke</summary><div class="ans">PBJT atas kesenian dan hiburan dengan tarif hiburan tertentu 50%</div></details><details><summary>Akta jual beli rumah</summary><div class="ans">BPHTB</div></details></div>
+<div class="panel amb"><h3 style="margin-top:0">Kasus Pemantik</h3>
+<p style="margin:0">Struk restoran di Kota Malang mencantumkan pajak 10%. Siapa yang menyetorkannya ke pemerintah daerah dan bagaimana cara menghitungnya? Lalu berapa PBB rumah keluarga dan BPHTB saat membeli rumah?</p></div>
+<h3>PBJT Bukan PPN</h3>
+<div class="wrap"><table><thead><tr><th>Aspek</th><th>PPN</th><th>PBJT</th></tr></thead><tbody><tr><td>Pemungut</td><td>Pemerintah pusat</td><td>Pemerintah kabupaten/kota</td></tr><tr><td>Tarif umum</td><td>Sesuai UU PPN</td><td>10% di Kota Malang, 50% untuk hiburan tertentu</td></tr><tr><td>Mekanisme</td><td>Pajak keluaran dikurangi pajak masukan</td><td>Langsung DPP × tarif, tanpa pengkreditan pajak masukan</td></tr><tr><td>Identitas dan laporan</td><td>NPWP dan SPT Masa PPN</td><td>NPWPD dan SPTPD</td></tr></tbody></table></div></section><section id="putaran1"><div class="sh"><span class="n">1</span><h2>Jenis, Subjek, dan Objek Pajak Kabupaten/Kota</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 5 dan TP 6</span></div>
+<div class="grid">
+<div class="tile"><div class="ab">PBJT</div><div class="nm">Pajak Barang dan Jasa Tertentu</div><p>Makanan dan minuman, tenaga listrik, jasa perhotelan, jasa parkir, serta kesenian dan hiburan.</p></div>
+<div class="tile"><div class="ab">PBB-P2</div><div class="nm">PBB Perdesaan dan Perkotaan</div><p>Atas bumi dan bangunan yang dimiliki atau dimanfaatkan.</p></div>
+<div class="tile"><div class="ab">BPHTB</div><div class="nm">Bea Perolehan Hak atas Tanah dan Bangunan</div><p>Atas perolehan hak, misalnya jual beli, hibah, atau waris.</p></div>
+<div class="tile"><div class="ab">Reklame</div><div class="nm">Pajak Reklame</div><p>Atas penyelenggaraan reklame seperti papan iklan dan baliho.</p></div>
+<div class="tile"><div class="ab">PAT</div><div class="nm">Pajak Air Tanah</div><p>Atas pengambilan dan pemanfaatan air tanah.</p></div>
+<div class="tile off"><div class="ab">MBLB</div><div class="nm">Mineral Bukan Logam dan Batuan</div><p>Diatur UU HKPD, tetapi Kota Malang tidak memungutnya.</p></div>
+<div class="tile"><div class="ab">Opsen</div><div class="nm">Opsen PKB dan BBNKB</div><p>66% dari PKB dan BBNKB pokok menjadi penerimaan kabupaten/kota.</p></div>
+</div>
+<h3>Subjek, Wajib Pajak, dan Objek</h3>
+<div class="wrap"><table><thead><tr><th>Unsur</th><th>PBJT</th><th>PBB-P2</th><th>BPHTB</th></tr></thead><tbody><tr><td>Subjek pajak</td><td>Konsumen barang dan jasa tertentu</td><td>Orang pribadi atau badan yang memiliki atau memanfaatkan bumi dan bangunan</td><td>Orang pribadi atau badan yang memperoleh hak atas tanah dan bangunan</td></tr><tr><td>Wajib pajak</td><td>Pengusaha yang menjual barang dan jasa tertentu</td><td>Sama dengan subjek pajak</td><td>Sama dengan subjek pajak</td></tr><tr><td>Objek pajak</td><td>Penjualan, penyerahan, dan konsumsi barang dan jasa tertentu</td><td>Bumi dan bangunan</td><td>Perolehan hak atas tanah dan bangunan</td></tr></tbody></table></div>
+<h3>Latihan Lima Situasi</h3>
+<div class="quiz"><details><summary>1. Sekelompok siswa makan siang di sebuah restoran.</summary><div class="ans">PBJT makanan dan minuman. Subjek konsumen. Wajib pajak pengusaha restoran. Objek penjualan makanan dan minuman.</div></details><details><summary>2. Keluarga Pak Darto menerima SPPT untuk rumahnya.</summary><div class="ans">PBB-P2. Subjek dan wajib pajak Pak Darto. Objek bumi dan bangunan rumah.</div></details><details><summary>3. Pak Tono membeli sebidang tanah dari tetangganya.</summary><div class="ans">BPHTB. Subjek dan wajib pajak Pak Tono sebagai pembeli. Objek perolehan hak atas tanah.</div></details><details><summary>4. Sebuah toko memasang baliho promosi di depan tokonya.</summary><div class="ans">Pajak Reklame. Subjek dan wajib pajak penyelenggara reklame. Objek penyelenggaraan reklame.</div></details><details><summary>5. Pengunjung memarkir mobil di gedung parkir sebuah mal.</summary><div class="ans">PBJT jasa parkir. Subjek pengguna parkir. Wajib pajak pengusaha parkir. Objek jasa penyediaan tempat parkir.</div></details></div></section><section id="putaran2"><div class="sh"><span class="n">2</span><h2>Menghitung PBJT dan PBB-P2</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 7</span></div>
+<h3 style="margin-top:6px">PBJT</h3>
+<div class="flow"><div class="box "><b>DPP</b><span>Jumlah pembayaran konsumen</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Tarif</b><span>10% atau 50% hiburan tertentu</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>PBJT terutang</b><span>Disetor pengusaha</span></div></div>
+<div class="panel amb"><b>Awas keliru.</b> PBJT tidak memakai pajak masukan dan pajak keluaran seperti PPN. Pengusaha langsung menghitung DPP × tarif.</div>
+<h3>Contoh PBJT dari Guru</h3>
+<p>Sebuah keluarga makan di restoran di Kota Malang dengan total pesanan Rp200.000.</p>
+<div class="calc"><div class="r"><span class="l">DPP</span><span class="v">Rp200.000</span></div><div class="r"><span class="l">PBJT = Rp200.000 × 10%</span><span class="v">Rp20.000</span></div><div class="r t"><span class="l">Total dibayar konsumen</span><span class="v">Rp220.000</span></div></div><details><summary>Coba hitung. Pembayaran konsumen di sebuah tempat karaoke Rp1.000.000. Berapa PBJT-nya?</summary><div class="ans"><div class="calc"><div class="r"><span class="l">Tarif hiburan tertentu</span><span class="v">50%</span></div><div class="r t"><span class="l">PBJT = Rp1.000.000 × 50%</span><span class="v">Rp500.000</span></div></div></div></details>
+<h3>PBB-P2 Kota Malang</h3>
+<div class="flow"><div class="box "><b>NJOP</b><span>Bumi + bangunan</span></div><span class="op-s" aria-hidden="true">−</span><div class="box "><b>NJOPTKP</b><span>Rp10.000.000</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Persentase</b><span>20% sampai 100%, ada di kartu</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Tarif 0,2%</b><span>Tarif tunggal</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>PBB-P2</b><span>Tercantum di SPPT</span></div></div>
+<h3>Contoh PBB-P2 dari Guru</h3>
+<p>Rumah dengan total NJOP Rp210.000.000 dan persentase dasar pengenaan 50%.</p>
+<div class="calc"><div class="r"><span class="l">NJOP − NJOPTKP = Rp210.000.000 − Rp10.000.000</span><span class="v">Rp200.000.000</span></div><div class="r"><span class="l">Dasar pengenaan = 50% × Rp200.000.000</span><span class="v">Rp100.000.000</span></div><div class="r t"><span class="l">PBB-P2 = Rp100.000.000 × 0,2%</span><span class="v">Rp200.000</span></div></div><details><summary>Coba hitung. NJOP Rp310.000.000 dengan persentase dasar pengenaan 40%.</summary><div class="ans"><div class="calc"><div class="r"><span class="l">Rp310.000.000 − Rp10.000.000</span><span class="v">Rp300.000.000</span></div><div class="r"><span class="l">40% × Rp300.000.000</span><span class="v">Rp120.000.000</span></div><div class="r t"><span class="l">PBB-P2 = Rp120.000.000 × 0,2%</span><span class="v">Rp240.000</span></div></div></div></details>
+<div class="panel green">Mulai tahun 2026 Pemkot Malang membebaskan PBB-P2 yang ketetapannya sampai Rp30 ribu.</div>
+</section><section id="putaran3"><div class="sh"><span class="n">3</span><h2>BPHTB, Sistem Pemungutan, dan Dokumen</h2></div><div class="tags"><span class="tag a">10 menit</span><span class="tag">TP 7 dan TP 8</span></div>
+<div class="flow"><div class="box "><b>NPOP atau NJOP</b><span>Pilih yang lebih tinggi</span></div><span class="op-s" aria-hidden="true">−</span><div class="box "><b>NPOPTKP</b><span>Rp80.000.000</span></div><span class="op-s" aria-hidden="true">×</span><div class="box "><b>Tarif</b><span>5%</span></div><span class="op-s" aria-hidden="true">=</span><div class="box res"><b>BPHTB</b><span>Disetor pembeli</span></div></div>
+<div class="panel amb"><b>Ingat.</b> Jika NPOP tidak diketahui atau lebih rendah dari NJOP, yang dipakai adalah NJOP. NPOPTKP untuk perolehan karena waris adalah Rp400.000.000.</div>
+<h3>Contoh BPHTB dari Guru</h3>
+<p>Harga beli rumah Rp380.000.000 dan NJOP Rp350.000.000.</p>
+<div class="calc"><div class="r"><span class="l">DPP memakai NPOP karena lebih tinggi</span><span class="v">Rp380.000.000</span></div><div class="r"><span class="l">Dikurangi NPOPTKP</span><span class="v">Rp300.000.000</span></div><div class="r t"><span class="l">BPHTB = Rp300.000.000 × 5%</span><span class="v">Rp15.000.000</span></div></div><details><summary>Coba hitung. Harga beli Rp250.000.000, sedangkan NJOP Rp280.000.000.</summary><div class="ans"><div class="calc"><div class="r"><span class="l">DPP memakai NJOP karena NPOP lebih rendah</span><span class="v">Rp280.000.000</span></div><div class="r"><span class="l">Dikurangi NPOPTKP</span><span class="v">Rp200.000.000</span></div><div class="r t"><span class="l">BPHTB = Rp200.000.000 × 5%</span><span class="v">Rp10.000.000</span></div></div></div></details>
+<h3>Dua Sistem Pemungutan</h3>
+<div class="grid">
+<div class="tile" style="border-top:4px solid var(--g7)"><div class="nm">Self assessment</div><p>Wajib pajak menghitung, menyetor, dan melaporkan sendiri. Contoh PBJT dengan NPWPD dan SPTPD, serta BPHTB yang disetor pembeli dengan SSPD BPHTB.</p></div>
+<div class="tile" style="border-top:4px solid var(--amb)"><div class="nm">Official assessment</div><p>Pemerintah daerah menghitung dan menetapkan pajak. Contoh PBB-P2 melalui SPPT. Ketetapan lain dapat berupa SKPD.</p></div>
+</div>
+<h3>Pasangkan</h3>
+<p>Pasangkan setiap pajak dengan sistem pemungutan dan dokumennya di lembar rekap.</p>
+<details><summary>PBJT restoran, PBB-P2 rumah, dan BPHTB jual beli rumah</summary><div class="ans"><div class="wrap"><table><thead><tr><th>Pajak</th><th>Sistem</th><th>Dokumen</th></tr></thead><tbody><tr><td>PBJT restoran</td><td>Self assessment</td><td>NPWPD dan SPTPD</td></tr><tr><td>PBB-P2 rumah</td><td>Official assessment</td><td>SPPT</td></tr><tr><td>BPHTB jual beli</td><td>Self assessment</td><td>SSPD BPHTB</td></tr></tbody></table></div></div></details></section><section id="kunci"><div class="sh"><span class="n">✓</span><h2>Poin Kunci Hari Ini</h2></div><div class="tags"><span class="tag a">Penutup</span></div>
+<div class="key">
+<div class="tile"><div class="nm">PBJT</div><p>DPP × tarif. Wajib pajaknya pengusaha, bukan konsumen.</p></div>
+<div class="tile"><div class="nm">PBB-P2</div><p>NJOP dikurangi NJOPTKP, dikali persentase, lalu dikali 0,2%.</p></div>
+<div class="tile"><div class="nm">BPHTB</div><p>Pilih NPOP atau NJOP yang lebih tinggi, kurangi NPOPTKP, lalu kalikan 5%.</p></div>
+<div class="tile"><div class="nm">Sistem pemungutan</div><p>Self assessment dihitung sendiri. Official assessment ditetapkan pemerintah daerah.</p></div>
+</div></section></main>
+<footer>Ringkasan konsep PPM Pajak Daerah, SMK 12 Malang. Angka tarif per 7 Desember 2026 dan dapat berubah sesuai peraturan terbaru.</footer>
+</body></html>
